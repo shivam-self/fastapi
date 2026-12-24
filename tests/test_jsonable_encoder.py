@@ -1,3 +1,5 @@
+import json
+import re
 import warnings
 from collections import deque
 from dataclasses import dataclass
@@ -343,3 +345,8 @@ def test_encode_color(module_path):
 
     data = {"color": Color("blue")}
     assert jsonable_encoder(data) == {"color": "blue"}
+
+@pytest.mark.parametrize("pattern", ["café", "café".encode()])
+def test_compiled_pattern_is_json_serializable(pattern):
+    encoded = jsonable_encoder(re.compile(pattern))
+    assert json.loads(json.dumps(encoded)) == "café"
