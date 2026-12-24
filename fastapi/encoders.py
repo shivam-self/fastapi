@@ -102,7 +102,7 @@ ENCODERS_BY_TYPE: dict[type[Any], Callable[[Any], Any]] = {
     IPv6Network: str,
     NameEmail: str,
     Path: str,
-    Pattern: lambda o: o.pattern,
+    Pattern: lambda o: o.pattern.decode() if isinstance(o.pattern, bytes) else o.pattern,
     SecretBytes: str,
     SecretStr: str,
     set: list,
